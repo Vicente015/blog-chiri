@@ -498,7 +498,7 @@
   color: var(--color-link);
   text-decoration: none;
   transition: color 0.2s ease-out;
-  padding-right: 0.5em;
+  padding-right: 0;
 }
 
 .prose [data-footnote-ref]:hover,
