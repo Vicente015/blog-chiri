@@ -11,6 +11,12 @@ const pages = Object.fromEntries(
   collectionEntries.map(({ id, data }) => [id.replace(/\.(md|mdx)$/, ''), data])
 )
 
+const ogFontFamily = 'Adobe Caslon Pro'
+const ogFonts = [
+  './public/fonts/Adobe/ACaslonPro-Italic.woff2',
+  './public/fonts/Adobe/ACaslonPro-Semibold.woff2'
+]
+
 console.debug(collectionEntries, pages)
 
 export const { getStaticPaths, GET } = OGImageRoute({
@@ -32,20 +38,17 @@ export const { getStaticPaths, GET } = OGImageRoute({
     font: {
       title: {
         color: [28, 28, 28],
-        size: 68,
-        weight: 'SemiBold',
-        families: ['PingFang SC']
+        size: 78,
+        style: 'italic',
+        families: [ogFontFamily]
       },
       description: {
         color: [180, 180, 180],
-        size: 40,
-        weight: 'Medium',
-        families: ['PingFang SC']
+        size: 32,
+        weight: 'Normal',
+        families: [ogFontFamily]
       }
     },
-    fonts: [
-      'https://cdn.jsdelivr.net/npm/font-pingfang-sc-font-weight-improved@latest/PingFangSC-Medium.woff2',
-      'https://cdn.jsdelivr.net/npm/font-pingfang-sc-font-weight-improved@latest/PingFangSC-Semibold.woff2'
-    ]
+    fonts: ogFonts
   })
 })
