@@ -7,11 +7,13 @@ const { posts } = Astro.props as PostListProps
 
 <ul>
   {
-    posts.map((post) => (
-      <li>
-        <PostPreview post={post} />
-      </li>
-    ))
+    posts
+      .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+      .map((post) => (
+        <li>
+          <PostPreview post={post} />
+        </li>
+      ))
   }
 </ul>
 <div class="placeholder"></div>

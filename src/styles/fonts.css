@@ -1,1 +1,65 @@
-@import url(https://fonts.bunny.net/css?family=cardo:400,700|inclusive-sans:300,300i,400,400i,500,500i,600,600i,700,700i|instrument-serif:400,400i|inter:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i|iosevka-charon-mono:400,500,700);
+@import url(https://fonts.bunny.net/css?family=inclusive-sans:300,300i,400,400i,500,500i,600,600i,700,700i|inter:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i|iosevka-charon-mono:400,500,700);
+
+@font-face {
+  font-family: 'Adobe Caslon Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Adobe/ACaslonPro-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Adobe Caslon Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Adobe/ACaslonPro-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Adobe Caslon Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Adobe/ACaslonPro-Semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Adobe Caslon Pro';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Adobe/ACaslonPro-SemiboldItalic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Adobe Caslon Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Adobe/ACaslonPro-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Adobe Caslon Pro';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Adobe/ACaslonPro-BoldItalic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/EB_Garamond/EBGaramond-VariableFont_wght.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/EB_Garamond/EBGaramond-Italic-VariableFont_wght.woff2') format('woff2');
+}

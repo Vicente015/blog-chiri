@@ -1,7 +1,7 @@
 import dayjs from 'dayjs'
 import localizedPlugin from 'dayjs/plugin/localizedFormat'
 
-import('dayjs/locale/es')
+import 'dayjs/locale/es'
 
 dayjs.extend(localizedPlugin)
 dayjs.locale('es')

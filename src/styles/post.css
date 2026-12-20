@@ -8,6 +8,14 @@
 /* Main content container */
 .prose {
   margin-bottom: 8rem;
+  font-family: var(--font-serif);
+  font-feature-settings:
+    'zero' 1,
+    'rlig' 1,
+    'liga' 1,
+    'ss03' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Post title section */
@@ -16,13 +24,37 @@
 }
 
 .prose .title h1 {
-  margin: 0 0 0.375rem 0;
+  margin: 0 0 2rem 0;
 }
 
-/* Headings (h1-h5)
- Adjust size or spacing below if needed. */
+/* Match the centered, italic Caslon headings used in the notes. */
 .prose h1,
-.prose h2,
+.prose h2 {
+  font-family: var(--font-serif-title);
+  font-size: 1.8em;
+  font-style: italic;
+  font-weight: 100;
+  letter-spacing: -0.04rem;
+  line-height: 1.8rem;
+  word-spacing: 0.05rem;
+  text-wrap: balance;
+  margin-bottom: 2rem;
+  color: var(--color-heading);
+}
+
+.prose h1 {
+  text-align: center;
+}
+
+.prose h2 {
+  font-weight: 100;
+  line-height: 2.5rem;
+  text-wrap: balance;
+  font-size: 1.6em;
+  margin: none;
+}
+
+/* Keep the existing hierarchy for smaller headings. */
 .prose h3,
 .prose h4,
 .prose h5 {
@@ -40,21 +72,21 @@
 
 /* Italic text */
 .prose em {
-  font-family: var(--serif);
+  font-family: var(--font-serif);
   font-style: italic;
   letter-spacing: 0;
 }
 
 /* Links */
 .prose a {
-  color: var(--primary);
+  color: var(--color-link);
   text-decoration: underline;
   text-decoration-color: var(--text-tertiary);
   transition: text-decoration-color 0.2s ease-out;
 }
 
 .prose a:hover {
-  color: var(--primary);
+  color: var(--color-link);
   text-decoration-color: var(--text-primary);
 }
 
@@ -101,12 +133,30 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* A #T link marks tables whose generated header should be hidden. */
+.prose table:has(a[href='#T']) a[href='#T'],
+.prose table:has(a[href='#T']) thead {
+  display: none;
+}
+
 /* Images */
 .prose img {
   max-width: 100%;
   height: auto;
   display: block;
   margin: 2em 0;
+}
+
+.prose img[alt*='center'],
+.prose img[alt*='5c'] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose img[alt*='5c'] {
+  width: 500px;
+  max-width: 100%;
 }
 
 .img-placeholder {
@@ -175,7 +225,7 @@
   border-radius: 5px;
   background-color: var(--code-bg);
   border: 0.5px solid var(--border);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.9em;
   font-feature-settings:
     'liga' 0,
@@ -320,7 +370,7 @@
 .prose ul.contains-task-list li.task-list-item input[type='checkbox']:checked {
   position: relative;
   background: var(--code-bg);
-  font-family: var(--sans);
+  font-family: var(--font-sans);
   border: 1.35px solid var(--text-tertiary);
   opacity: 0.75;
 }
@@ -331,7 +381,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-45%, -55%);
-  font-family: var(--sans);
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 650;
   color: var(--text-primary);
@@ -370,7 +420,7 @@
 
 .prose hr::before {
   content: '***';
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   color: var(--text-tertiary);
   font-size: 0.875em;
   letter-spacing: 0.25em;
@@ -378,7 +428,7 @@
 
 /* Keyboard input */
 .prose kbd {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: var(--font-size-s);
   border: 1px solid var(--text-tertiary);
   padding: 1px 4px;
@@ -399,18 +449,22 @@
 /* Footnotes */
 .prose .footnotes {
   margin-top: 4rem;
-  padding-top: 1.75rem;
+  padding-top: 3rem;
   position: relative;
 }
 
 .prose .footnotes::before {
-  content: '';
+  content: '***';
   position: absolute;
   top: 0;
-  left: 0;
-  width: 4rem;
-  height: 1px;
-  background-color: var(--border);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-tertiary);
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
 }
 
 .prose cite {
@@ -420,13 +474,13 @@
 /* Footnote references */
 .prose [data-footnote-backref] {
   position: relative;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: var(--font-size-l);
   top: -0.05em;
 }
 
 .prose [data-footnote-ref] {
-  font-size: 1em;
+  font-size: 1.5em;
   font-variant-numeric: tabular-nums;
   font-feature-settings:
     'tnum' 1,
@@ -441,8 +495,7 @@
 
 .prose [data-footnote-ref],
 .prose [data-footnote-backref] {
-  color: var(--text-secondary);
-  opacity: 0.875;
+  color: var(--color-link);
   text-decoration: none;
   transition: color 0.2s ease-out;
   padding-right: 0.5em;
@@ -450,7 +503,7 @@
 
 .prose [data-footnote-ref]:hover,
 .prose [data-footnote-backref]:hover {
-  color: var(--text-primary);
+  color: var(--color-link);
 }
 
 /* Code blocks */
@@ -469,7 +522,7 @@
 }
 
 .prose pre > code {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-feature-settings:
     'liga' 0,
     'calt' 0;

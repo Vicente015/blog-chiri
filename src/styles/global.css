@@ -8,21 +8,17 @@
   --mobile: 320px;
 
   /* Min Content Width */
-  --content-width: 25rem;
+  --content-width: 60ch;
 
   /* Typography */
-  --sans: var(--font-sans);
-  --serif: var(--font-serif);
-  --mono: var(--font-mono)
-
   --font-ui: 'Inter', system-ui, sans-serif;
   --font-sans: 'Inclusive Sans', sans-serif;
-  --font-serif-title: 'Instrument Serif', serif;
-  --font-serif: 'Cardo', serif;
+  --font-serif: 'EB Garamond', serif;
+  --font-serif-title: 'Adobe Caslon Pro', 'ACaslonPro', serif;
   --font-mono: 'Iosevka Charon Mono', monospace;
 
   --font-size-s: 0.8125rem;
-  --font-size-m: 1.0375rem;
+  --font-size-m: 1rem;
   --font-size-l: 1.2625rem;
   --font-size-xl: 1.4rem;
 
@@ -55,6 +51,8 @@
   --selection: var(--color-base-100);
   --code-bg: rgba(0, 0, 0, 0.04);
   --mark: #f3ffc4;
+    --color-heading: #D14D41;
+  --color-link: #879A39;
 
   /* Specify new default colors. */
   --color-black: #100f0f;
@@ -118,6 +116,8 @@ html:not(.dark) {
   --selection: var(--color-base-100);
   --code-bg: rgba(0, 0, 0, 0.04);
   --mark: #f3ffc4;
+  --color-heading: #AF3029;
+  --color-link: #66800B;
 
   /* Syntax Theme  */
   --astro-code-foreground: rgba(0, 0, 0, 0.85);
@@ -173,7 +173,7 @@ html {
 }
 
 body {
-  font-family: var(--sans);
+  font-family: var(--font-sans);
   font-feature-settings: 'ss03' 1;
   font-size: var(--font-size-m);
   text-autospace: normal;
@@ -192,6 +192,20 @@ body {
   padding: 6rem 1.5rem 1.5rem 1.5rem;
   overscroll-behavior-y: contain;
   transition: background-color 0.2s ease-out;
+}
+
+body[data-type='post'] {
+  --font-size-m: 1.3rem;
+}
+
+main.editorial-previews .postPreview .summary .title {
+  font-family: var(--font-serif-title);
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 100;
+  letter-spacing: 0.02rem;
+  line-height: 0;
+  word-spacing: 0.09rem;
 }
 
 @media (max-width: 768px) {
@@ -320,8 +334,9 @@ main {
   }
 }
 
-time, .reading-time {
-  font-family: var(--mono);
+time,
+.reading-time {
+  font-family: var(--font-serif-title);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'zero' 1;
   font-weight: 400;

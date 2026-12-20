@@ -14,7 +14,7 @@ const contentWidth = themeConfig.general.contentWidth
 const fadeAnimation = themeConfig.general.fadeAnimation
 const widthValue = Math.min(parseFloat(contentWidth), 50)
 const shouldUseCustomWidth = widthValue > 25
-const finalWidth = '80ch'
+const finalWidth = type === 'post' ? '60ch' : '80ch'
 ---
 
 <html lang={language}>
@@ -24,6 +24,7 @@ const finalWidth = '80ch'
     <slot name="head" />
   </head>
   <body
+    data-type={type}
     data-centered={themeConfig.general.centeredLayout}
     style={`
       max-width: ${finalWidth};
